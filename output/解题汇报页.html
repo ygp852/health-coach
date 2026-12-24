@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人健康恢复教练 · 解题思路汇报</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --paper: #ffffff;
+      --ink: #162421;
+      --muted: #52635f;
+      --pine: #145a4f;
+      --pine-soft: #e6f2ef;
+      --pine-deep: #0d3b34;
+      --amber: #c96a2b;
+      --amber-soft: #fdf0e6;
+      --coral: #b84239;
+      --coral-soft: #fbecea;
+      --line: #dde4e0;
+      --shadow: 0 10px 30px rgba(20, 59, 52, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      background: #e9e5dc;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .slide {
+      width: 100%;
+      max-width: 1440px;
+      aspect-ratio: 16 / 9;
+      min-height: 760px;
+      background: var(--bg);
+      border-radius: 22px;
+      box-shadow: 0 24px 64px rgba(13, 59, 52, 0.14);
+      border: 1px solid rgba(20, 90, 79, 0.12);
+      padding: 34px 40px 30px;
+      display: grid;
+      grid-template-rows: auto 1fr 1.18fr;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20, 90, 79, 0.08) 0%, rgba(20, 90, 79, 0) 70%);
+      pointer-events: none;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--line);
+      padding-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .title-group h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--pine-deep);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-badge {
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--pine);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .meta-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--pine-deep);
+    }
+
+    /* Top Row: Problem + Value */
+    .top-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--paper);
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--pine);
+      margin-bottom: 12px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      flex: 1;
+    }
+
+    .pain-item {
+      background: #faf9f6;
+      border: 1px solid #eceae2;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pain-item strong {
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .pain-item p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .pain-chip {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    .compare-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .compare-col {
+      border-radius: 12px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .compare-col.before {
+      background: var(--amber-soft);
+      border: 1px solid rgba(201, 106, 43, 0.22);
+    }
+
+    .compare-col.after {
+      background: var(--pine-soft);
+      border: 1px solid rgba(20, 90, 79, 0.22);
+    }
+
+    .compare-col h3 {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .compare-col.before h3 { color: var(--amber); }
+    .compare-col.after h3 { color: var(--pine-deep); }
+
+    .compare-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .compare-col ul li::before {
+      content: "• ";
+      font-weight: 800;
+    }
+
+    /* Bottom Row: Solution Flow */
+    .solution-card {
+      background: var(--paper);
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 20px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .solution-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .principle-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pine-deep);
+      background: var(--pine-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr 24px 1.15fr 24px 1.1fr 24px 0.95fr;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    .step {
+      border-radius: 14px;
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      background: #fbfaf7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step.highlight {
+      background: var(--pine-deep);
+      color: #f4f9f7;
+      border-color: var(--pine-deep);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .step-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--pine-soft);
+      color: var(--pine);
+    }
+
+    .step.highlight .step-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #dff5ef;
+    }
+
+    .step h4 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .step ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.8px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .step.highlight ul {
+      color: #d6ebe5;
+    }
+
+    .step ul li strong {
+      color: var(--ink);
+    }
+
+    .step.highlight ul li strong {
+      color: #ffffff;
+    }
+
+    .step-foot {
+      font-size: 12px;
+      font-weight: 700;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      color: var(--pine);
+    }
+
+    .step.highlight .step-foot {
+      border-top-color: rgba(255, 255, 255, 0.22);
+      color: #9de3d2;
+    }
+
+    .arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pine);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-bar strong {
+      color: var(--pine-deep);
+    }
+
+    @media (max-width: 1120px) {
+      .slide { aspect-ratio: auto; min-height: auto; padding: 22px; }
+      .top-row, .pain-grid, .compare-box { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; gap: 10px; }
+      .arrow { transform: rotate(90deg); height: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="slide">
+    <!-- Header -->
+    <header class="header">
+      <div class="title-group">
+        <h1>
+          个人健康恢复教练（health-coach）
+          <span class="title-badge">解题思路汇报</span>
+        </h1>
+        <p class="subtitle">打通小米手环睡眠与运动数据，用「科学计算 + 大模型周复盘」把盲目硬练变成每周可执行的恢复微调</p>
+      </div>
+      <div class="meta-pills">
+        <span class="pill">设备：OPPO 手机 + 小米手环</span>
+        <span class="pill">场景：快走 · 徒步 · 举铁 × 睡眠</span>
+        <span class="pill">节拍：每周 1 次交叉复盘</span>
+      </div>
+    </header>
+
+    <!-- Row 1: Problem & Value -->
+    <section class="top-row">
+      <article class="card">
+        <div class="section-tag">
+          <span class="section-num">01</span>
+          <span>这次想解决什么问题？</span>
+        </div>
+        <div class="pain-grid">
+          <div class="pain-item">
+            <span class="pain-chip">数据割裂</span>
+            <strong>手环各看各的，看不出因果</strong>
+            <p>小米运动健康只给单日睡眠分和步数，不把“昨晚运动量/运动时段”和“深睡、静息心率”串起来分析。</p>
+          </div>
+          <div class="pain-item">
+            <span class="pain-chip">举铁盲区</span>
+            <strong>心率低估力量训练疲劳</strong>
+            <p>快走和徒步手环测得准，但举铁时心率不高、肌肉与神经消耗极大，纯靠手环分数极易误判恢复度。</p>
+          </div>
+          <div class="pain-item">
+            <span class="pain-chip">录入太烦</span>
+            <strong>手填必弃用，官方无 API</strong>
+            <p>国行 OPPO + 小米不支持安卓健康互通，微信运动也拿不到睡眠；若天天手工抄数，两周就会吃灰。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="section-tag">
+          <span class="section-num">02</span>
+          <span>为什么要解决 / 核心价值？</span>
+        </div>
+        <div class="compare-box">
+          <div class="compare-col before">
+            <h3>现在凭感觉硬扛</h3>
+            <ul>
+              <li>练太猛引发失眠、深睡掉崖、累积过劳</li>
+              <li>练太少或状态断档，体能与减脂停滞</li>
+              <li>几个月历史手环数据沉睡在 App 里</li>
+            </ul>
+          </div>
+          <div class="compare-col after">
+            <h3>解决后的长期价值</h3>
+            <ul>
+              <li><strong>科学控节奏</strong>：稳步落在安全进步区</li>
+              <li><strong>越用越懂你</strong>：沉淀个人专属恢复规律</li>
+              <li><strong>面向未来扩展</strong>：截图/语音入口直通二期饮食</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Row 2: Solution Architecture -->
+    <section class="solution-card">
+      <div class="solution-header">
+        <div class="section-tag" style="margin-bottom: 0;">
+          <span class="section-num">03</span>
+          <span>我们的解题思路：四步闭环</span>
+        </div>
+        <span class="principle-note">铁律：代码精确算数（零幻觉）+ 大模型人话归因（不给空洞鸡汤）</span>
+      </div>
+
+      <div class="flow">
+        <div class="step">
+          <div>
+            <div class="step-top">
+              <span class="step-badge">STEP 1 · 零折腾采数</span>
+            </div>
+            <h4>多层兜底 + 1 秒补盲</h4>
+            <ul>
+              <li><strong>历史打底</strong>：小米官网导出数月历史包，一步建基线</li>
+              <li><strong>日常双通道</strong>：优先试开源云端同步，失效用截图/语音兜底</li>
+              <li><strong>举铁补盲</strong>：手环记时长，手机 1 秒点 4 档累不累</li>
+            </ul>
+          </div>
+          <div class="step-foot">告别手抄，也不被非官方接口卡死</div>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step highlight">
+          <div>
+            <div class="step-top">
+              <span class="step-badge">STEP 2 · 代码算数引擎</span>
+            </div>
+            <h4>把专业运动科学算准</h4>
+            <ul>
+              <li><strong>30 天个人基线</strong>：只比自己，不拿死标准打分</li>
+              <li><strong>静息心率漂移</strong>：不依赖 HRV 也能抓隐性疲劳</li>
+              <li><strong>7 天睡眠债</strong>：揪出连续轻度熬夜的周中崩盘</li>
+              <li><strong>双轨统一负荷比</strong>：有氧心率 + 举铁体感合算 7/28 天比值（0.8–1.3 黄金区）</li>
+            </ul>
+          </div>
+          <div class="step-foot">输出红/黄/绿恢复灯 + 带样本天数 n 的硬对比</div>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step">
+          <div>
+            <div class="step-top">
+              <span class="step-badge">STEP 3 · 大模型周复盘</span>
+            </div>
+            <h4>每周只改 1–2 件动作</h4>
+            <ul>
+              <li><strong>有据归因</strong>：按代码数字定位本周拖垮恢复的元凶（样本不足只标线索）</li>
+              <li><strong>异常反问</strong>：遇红黄灯先问是否加班/喝咖啡，不错怪运动</li>
+              <li><strong>微调锦囊</strong>：给出下周动作调整 + 手机随时对话追问</li>
+            </ul>
+          </div>
+          <div class="step-foot">复盘前 1 秒点本周精力分，闭环验证</div>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step">
+          <div>
+            <div class="step-top">
+              <span class="step-badge">STEP 4 · 最小第一步</span>
+            </div>
+            <h4>先拿真数据跑小试</h4>
+            <ul>
+              <li><strong>马上就做</strong>：导出小米真实历史包，脚本核验字段并跑出首份真实周复盘</li>
+              <li><strong>验证标准</strong>：比小米多看出 ≥2 条规律；连续 4 周零断更、异常天数下降</li>
+              <li><strong>及时止损</strong>：连续 2 周觉得是废话或太烦就立刻改方案</li>
+            </ul>
+          </div>
+          <div class="step-foot">一期聚焦睡眠+运动，二期无缝接饮食</div>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span><strong>手机体验边界</strong>：支持 OPPO 手机随时打开与离线 1 秒记举铁体感，回家自动同步或私有云直连</span>
+        <span><strong>防踩坑机制</strong>：个人规律本先核验手环执行事实，连续 2 周真改善才升级为“已验证规律”</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

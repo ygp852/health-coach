@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <style>
+      .f { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .h1 { font-size: 34px; font-weight: 800; fill: #0d3b34; }
+      .sub { font-size: 16px; fill: #52635f; }
+      .pill-t { font-size: 14px; font-weight: 700; fill: #0d3b34; }
+      .sec-t { font-size: 16px; font-weight: 800; fill: #145a4f; }
+      .sec-n { font-size: 14px; font-weight: 800; fill: #145a4f; }
+      .card-h { font-size: 17px; font-weight: 800; fill: #162421; }
+      .card-p { font-size: 14px; fill: #52635f; }
+      .chip-r { font-size: 12px; font-weight: 700; fill: #b84239; }
+      .cmp-h-b { font-size: 15px; font-weight: 800; fill: #c96a2b; }
+      .cmp-h-a { font-size: 15px; font-weight: 800; fill: #0d3b34; }
+      .cmp-p { font-size: 14px; fill: #162421; }
+      .step-b { font-size: 12px; font-weight: 800; fill: #145a4f; }
+      .step-b-w { font-size: 12px; font-weight: 800; fill: #dff5ef; }
+      .step-h { font-size: 18px; font-weight: 800; fill: #162421; }
+      .step-h-w { font-size: 18px; font-weight: 800; fill: #ffffff; }
+      .step-p { font-size: 13.5px; fill: #3f504c; }
+      .step-p-w { font-size: 13.5px; fill: #d6ebe5; }
+      .step-f { font-size: 13px; font-weight: 700; fill: #145a4f; }
+      .step-f-w { font-size: 13px; font-weight: 700; fill: #9de3d2; }
+      .foot { font-size: 13.5px; fill: #52635f; }
+    </style>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#145a4f" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#145a4f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0d3b34" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1600" height="900" rx="24" fill="#f6f4ef"/>
+  <circle cx="1520" cy="40" r="240" fill="url(#glow)"/>
+
+  <!-- Header -->
+  <text x="48" y="64" class="f h1">个人健康恢复教练（health-coach）</text>
+  <rect x="615" y="36" width="128" height="32" rx="16" fill="#145a4f"/>
+  <text x="679" y="57" text-anchor="middle" class="f" font-size="14" font-weight="700" fill="#ffffff">解题思路汇报</text>
+  <text x="48" y="94" class="f sub">打通小米手环睡眠与运动数据，用「科学计算 + 大模型周复盘」把盲目硬练变成每周可执行的恢复微调</text>
+
+  <!-- Header Pills -->
+  <rect x="1032" y="42" width="176" height="34" rx="17" fill="#ffffff" stroke="#dde4e0"/>
+  <text x="1120" y="64" text-anchor="middle" class="f pill-t">OPPO 手机 + 小米手环</text>
+  <rect x="1220" y="42" width="174" height="34" rx="17" fill="#ffffff" stroke="#dde4e0"/>
+  <text x="1307" y="64" text-anchor="middle" class="f pill-t">快走 · 徒步 · 举铁</text>
+  <rect x="1406" y="42" width="146" height="34" rx="17" fill="#ffffff" stroke="#dde4e0"/>
+  <text x="1479" y="64" text-anchor="middle" class="f pill-t">每周 1 次复盘</text>
+
+  <line x1="48" y1="114" x2="1552" y2="114" stroke="#dde4e0" stroke-width="1.5"/>
+
+  <!-- Section 01: Problem (Left Top) -->
+  <rect x="48" y="136" width="844" height="278" rx="18" fill="#ffffff" stroke="#dde4e0" filter="url(#sh)"/>
+  <rect x="74" y="158" width="28" height="28" rx="8" fill="#e6f2ef"/>
+  <text x="88" y="177" text-anchor="middle" class="f sec-n">01</text>
+  <text x="114" y="178" class="f sec-t">这次想解决什么问题？</text>
+
+  <!-- Pain 1 -->
+  <rect x="74" y="202" width="252" height="190" rx="14" fill="#faf9f6" stroke="#eceae2"/>
+  <rect x="92" y="218" width="66" height="22" rx="6" fill="#fbecea"/>
+  <text x="125" y="233" text-anchor="middle" class="f chip-r">数据割裂</text>
+  <text x="92" y="266" class="f card-h">手环各看各的，看不出因果</text>
+  <text x="92" y="296" class="f card-p">小米运动健康只给单日睡眠分</text>
+  <text x="92" y="319" class="f card-p">和步数，不把“运动量/时段”</text>
+  <text x="92" y="342" class="f card-p">与“深睡、静息心率”串起来</text>
+  <text x="92" y="365" class="f card-p">做跨周关联分析。</text>
+
+  <!-- Pain 2 -->
+  <rect x="344" y="202" width="252" height="190" rx="14" fill="#faf9f6" stroke="#eceae2"/>
+  <rect x="362" y="218" width="66" height="22" rx="6" fill="#fbecea"/>
+  <text x="395" y="233" text-anchor="middle" class="f chip-r">举铁盲区</text>
+  <text x="362" y="266" class="f card-h">心率低估力量训练疲劳</text>
+  <text x="362" y="296" class="f card-p">快走和徒步手环测得准，但举</text>
+  <text x="362" y="319" class="f card-p">铁心率不高、肌肉神经消耗极</text>
+  <text x="362" y="342" class="f card-p">大，纯靠手环默认评分极易误</text>
+  <text x="362" y="365" class="f card-p">判身体真实恢复度。</text>
+
+  <!-- Pain 3 -->
+  <rect x="614" y="202" width="252" height="190" rx="14" fill="#faf9f6" stroke="#eceae2"/>
+  <rect x="632" y="218" width="66" height="22" rx="6" fill="#fbecea"/>
+  <text x="665" y="233" text-anchor="middle" class="f chip-r">录入太烦</text>
+  <text x="632" y="266" class="f card-h">手填必弃用，官方无 API</text>
+  <text x="632" y="296" class="f card-p">国行 OPPO+小米不支持安卓健</text>
+  <text x="632" y="319" class="f card-p">康互通，微信运动拿不到睡眠；</text>
+  <text x="632" y="342" class="f card-p">若天天手工抄数，两周之内就</text>
+  <text x="632" y="365" class="f card-p">会吃灰放弃。</text>
+
+  <!-- Section 02: Value (Right Top) -->
+  <rect x="916" y="136" width="636" height="278" rx="18" fill="#ffffff" stroke="#dde4e0" filter="url(#sh)"/>
+  <rect x="942" y="158" width="28" height="28" rx="8" fill="#e6f2ef"/>
+  <text x="956" y="177" text-anchor="middle" class="f sec-n">02</text>
+  <text x="982" y="178" class="f sec-t">为什么要解决 / 核心价值？</text>
+
+  <!-- Before -->
+  <rect x="942" y="202" width="284" height="190" rx="14" fill="#fdf0e6" stroke="#e9c4a8"/>
+  <text x="962" y="232" class="f cmp-h-b">现在：凭模糊感觉硬扛</text>
+  <text x="962" y="266" class="f cmp-p">• 练太猛引发失眠、深睡掉崖</text>
+  <text x="962" y="292" class="f cmp-p">  与隐性过劳</text>
+  <text x="962" y="324" class="f cmp-p">• 练太少或节奏断档，体能停滞</text>
+  <text x="962" y="356" class="f cmp-p">• 几个月历史数据沉睡在 App 里</text>
+
+  <!-- After -->
+  <rect x="1242" y="202" width="284" height="190" rx="14" fill="#e6f2ef" stroke="#b6d6ce"/>
+  <text x="1262" y="232" class="f cmp-h-a">解决后：每周可执行的节奏</text>
+  <text x="1262" y="266" class="f cmp-p">• 科学控量：稳落安全进步区</text>
+  <text x="1262" y="298" class="f cmp-p">• 越用越懂你：沉淀个人规律本</text>
+  <text x="1262" y="330" class="f cmp-p">• 省心可延展：截图/语音入口</text>
+  <text x="1262" y="356" class="f cmp-p">  无缝承接二期饮食记录</text>
+
+  <!-- Section 03: Solution (Bottom Full Width) -->
+  <rect x="48" y="438" width="1504" height="422" rx="18" fill="#ffffff" stroke="#dde4e0" filter="url(#sh)"/>
+  <rect x="74" y="460" width="28" height="28" rx="8" fill="#e6f2ef"/>
+  <text x="88" y="479" text-anchor="middle" class="f sec-n">03</text>
+  <text x="114" y="480" class="f sec-t">我们的解题思路：四步闭环</text>
+
+  <rect x="1038" y="458" width="488" height="32" rx="16" fill="#e6f2ef"/>
+  <text x="1282" y="479" text-anchor="middle" class="f" font-size="14" font-weight="700" fill="#0d3b34">铁律：代码精确算数（零幻觉）+ 大模型人话归因（不给空洞鸡汤）</text>
+
+  <!-- Step 1 -->
+  <rect x="74" y="508" width="332" height="292" rx="16" fill="#fbfaf7" stroke="#dde4e0"/>
+  <rect x="94" y="526" width="128" height="24" rx="7" fill="#e6f2ef"/>
+  <text x="158" y="542" text-anchor="middle" class="f step-b">STEP 1 · 低摩擦采数</text>
+  <text x="94" y="578" class="f step-h">多层兜底 + 1 秒补盲</text>
+  <text x="94" y="612" class="f step-p">• 历史打底：小米官网导出数月包</text>
+  <text x="94" y="638" class="f step-p">  一步建立个人历史基线</text>
+  <text x="94" y="668" class="f step-p">• 日常双通道：优先试云端同步，</text>
+  <text x="94" y="694" class="f step-p">  失效自动切截图/语音 5 秒兜底</text>
+  <text x="94" y="724" class="f step-p">• 举铁补盲：手机 1 秒点 4 档累不累</text>
+  <line x1="94" y1="756" x2="386" y2="756" stroke="#dde4e0" stroke-dasharray="4 4"/>
+  <text x="94" y="782" class="f step-f">告别手抄，也不被非官方接口卡死</text>
+
+  <!-- Arrow 1 -->
+  <text x="424" y="662" text-anchor="middle" class="f" font-size="24" font-weight="800" fill="#145a4f">→</text>
+
+  <!-- Step 2 (Highlight) -->
+  <rect x="444" y="508" width="368" height="292" rx="16" fill="#0d3b34"/>
+  <rect x="464" y="526" width="142" height="24" rx="7" fill="#1f594f"/>
+  <text x="535" y="542" text-anchor="middle" class="f step-b-w">STEP 2 · 代码算数引擎</text>
+  <text x="464" y="578" class="f step-h-w">把专业运动科学算准</text>
+  <text x="464" y="612" class="f step-p-w">• 30 天个人基线：只比自己不靠死标准</text>
+  <text x="464" y="642" class="f step-p-w">• 静息心率漂移：无 HRV 也抓隐性疲劳</text>
+  <text x="464" y="672" class="f step-p-w">• 7 天睡眠债：揪出连续轻度熬夜崩盘</text>
+  <text x="464" y="702" class="f step-p-w">• 双轨统一负荷比：有氧心率 + 举铁体感</text>
+  <text x="464" y="726" class="f step-p-w">  合算 7/28 天比值（0.8–1.3 黄金区）</text>
+  <line x1="464" y1="756" x2="792" y2="756" stroke="#2f6b60" stroke-dasharray="4 4"/>
+  <text x="464" y="782" class="f step-f-w">输出红/黄/绿恢复灯 + 带样本数 n 对比</text>
+
+  <!-- Arrow 2 -->
+  <text x="830" y="662" text-anchor="middle" class="f" font-size="24" font-weight="800" fill="#145a4f">→</text>
+
+  <!-- Step 3 -->
+  <rect x="850" y="508" width="346" height="292" rx="16" fill="#fbfaf7" stroke="#dde4e0"/>
+  <rect x="870" y="526" width="142" height="24" rx="7" fill="#e6f2ef"/>
+  <text x="941" y="542" text-anchor="middle" class="f step-b">STEP 3 · 大模型周复盘</text>
+  <text x="870" y="578" class="f step-h">每周只改 1–2 件动作</text>
+  <text x="870" y="612" class="f step-p">• 有据归因：按代码数字找拖垮恢复</text>
+  <text x="870" y="638" class="f step-p">  的真元凶（样本不足只标待观察）</text>
+  <text x="870" y="668" class="f step-p">• 异常反问：红黄灯先问是否加班/喝</text>
+  <text x="870" y="694" class="f step-p">  咖啡，避免错怪举铁或徒步</text>
+  <text x="870" y="724" class="f step-p">• 下周锦囊 + 手机随时像教练般追问</text>
+  <line x1="870" y1="756" x2="1176" y2="756" stroke="#dde4e0" stroke-dasharray="4 4"/>
+  <text x="870" y="782" class="f step-f">复盘前 1 秒点周精力分，形成验证闭环</text>
+
+  <!-- Arrow 3 -->
+  <text x="1214" y="662" text-anchor="middle" class="f" font-size="24" font-weight="800" fill="#145a4f">→</text>
+
+  <!-- Step 4 -->
+  <rect x="1234" y="508" width="292" height="292" rx="16" fill="#fbfaf7" stroke="#dde4e0"/>
+  <rect x="1254" y="526" width="128" height="24" rx="7" fill="#e6f2ef"/>
+  <text x="1318" y="542" text-anchor="middle" class="f step-b">STEP 4 · 最小第一步</text>
+  <text x="1254" y="578" class="f step-h">先拿真数据跑小试</text>
+  <text x="1254" y="612" class="f step-p">• 马上开跑：导小米历史包，脚本</text>
+  <text x="1254" y="638" class="f step-p">  核验字段并出首份真实周复盘</text>
+  <text x="1254" y="668" class="f step-p">• 成功标尺：多看出 ≥2 条规律、</text>
+  <text x="1254" y="694" class="f step-p">  连续 4 周零断更、异常天数下降</text>
+  <text x="1254" y="724" class="f step-p">• 证伪止损：连续 2 周废话即停改</text>
+  <line x1="1254" y1="756" x2="1506" y2="756" stroke="#dde4e0" stroke-dasharray="4 4"/>
+  <text x="1254" y="782" class="f step-f">一期聚焦睡眠+运动，二期接饮食</text>
+
+  <!-- Footer -->
+  <line x1="74" y1="818" x2="1526" y2="818" stroke="#dde4e0"/>
+  <text x="74" y="844" class="f foot">手机体验边界：支持 OPPO 手机离线 1 秒记举铁体感并自动同步（或私有云直连）</text>
+  <text x="1526" y="844" text-anchor="end" class="f foot">防踩坑机制：个人规律本先核验手环执行事实，连续 2 周改善才升级为已验证规律</text>
+</svg>
