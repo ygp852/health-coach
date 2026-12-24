@@ -1,0 +1,133 @@
+/* ==========================================================================
+   health-coach · 唯一代码级设计 Token 真源
+   - 默认 (:root): 方案 A · 温润浅纸运动志 (Editorial Paper & Deep Pine)
+   - [data-theme="watch"]: 方案 B · 冷灰精密腕表仪表 (Titanium Instrument)
+   ========================================================================== */
+
+:root {
+  /* 字体与排版（国内零外链系统无衬线栈） */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* 画布与层次表面（浅色通透：纯白可点块浮在浅中性底上） */
+  --bg-canvas: #f4f2ec;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ebe8df;
+  --bg-elevated: #ffffff;
+
+  /* 文本层级（WCAG AA >= 4.5:1） */
+  --text-primary: #14221e;
+  --text-secondary: #4c5e58;
+  --text-muted: #6c7d77;
+
+  /* 双轨主强调色（深松石青） */
+  --accent: #145a4f;
+  --accent-solid: #145a4f;
+  --accent-on: #ffffff;
+  --accent-soft: #e4f0ed;
+  --accent-ring: rgba(20, 90, 79, 0.22);
+
+  /* 恢复状态语义色（高对比可读） */
+  --status-green: #166534;
+  --status-green-bg: #e7f5ec;
+  --status-yellow: #9a540d;
+  --status-yellow-bg: #fef3e2;
+  --status-red: #a6322b;
+  --status-red-bg: #fdeceb;
+
+  /* 结构线与图片内描边 */
+  --border-subtle: rgba(20, 34, 30, 0.08);
+  --border-strong: rgba(20, 34, 30, 0.16);
+  --media-inset-border: rgba(0, 0, 0, 0.08);
+
+  /* 阴影（多层极淡透明阴影管纵深） */
+  --shadow-card: 0 1px 2px rgba(15, 35, 30, 0.04), 0 8px 24px rgba(15, 35, 30, 0.05);
+  --shadow-float: 0 4px 12px rgba(15, 35, 30, 0.06), 0 16px 36px rgba(15, 35, 30, 0.10);
+
+  /* 同心圆角体系：外层 = 内层 + 内边距 */
+  --space-card-pad: 18px;
+  --space-stack: 14px;
+  --radius-outer: 20px;
+  --radius-inner: 10px;
+  --radius-pill: 999px;
+
+  /* 动效与物理微手感 */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 140ms;
+  --dur-base: 210ms;
+  --press-scale: 0.97;
+}
+
+/* ==========================================================================
+   方案 B · 冷灰精密腕表仪表（真实结构/密度/材质差异）
+   ========================================================================== */
+[data-theme="watch"] {
+  --bg-canvas: #eef1f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e2e7ec;
+  --bg-elevated: #ffffff;
+
+  --text-primary: #10161d;
+  --text-secondary: #485461;
+  --text-muted: #687584;
+
+  --accent: #0f7653;
+  --accent-solid: #111821;
+  --accent-on: #ffffff;
+  --accent-soft: #e6f4ee;
+  --accent-ring: rgba(17, 24, 33, 0.22);
+
+  --status-green: #0f7653;
+  --status-green-bg: #e5f5ee;
+  --status-yellow: #a15206;
+  --status-yellow-bg: #fef3dc;
+  --status-red: #b42318;
+  --status-red-bg: #feeae8;
+
+  --border-subtle: rgba(16, 22, 29, 0.11);
+  --border-strong: rgba(16, 22, 29, 0.22);
+
+  --shadow-card: 0 1px 2px rgba(16, 22, 29, 0.05), 0 2px 8px rgba(16, 22, 29, 0.04);
+  --shadow-float: 0 6px 20px rgba(16, 22, 29, 0.10);
+
+  --space-card-pad: 14px;
+  --space-stack: 10px;
+  --radius-outer: 12px;
+  --radius-inner: 6px;
+}
+
+/* 全局表单控件主题统一，阻断浏览器原生系统蓝渗漏 */
+:root,
+[data-theme="watch"] {
+  accent-color: var(--accent-solid);
+  caret-color: var(--accent);
+}
+
+/* 动效克制与无障碍偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 通用等宽数字与按压微手感基类 */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.pressable {
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pressable:active {
+  transform: scale(var(--press-scale));
+}
+
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}

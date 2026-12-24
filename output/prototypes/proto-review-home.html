@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>周复盘主页 · 方向原型（抛弃式）</title>
+  <link rel="stylesheet" href="../tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 12px 32px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 顶部原型对比切换条（仅原型拍板用） */
+    .proto-switcher {
+      width: 100%;
+      max-width: 412px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .proto-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-left: 8px;
+      white-space: nowrap;
+    }
+
+    .seg-group {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-canvas);
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 手机画布容器（OPPO 竖屏 412px 标尺） */
+    .phone-frame {
+      width: 100%;
+      max-width: 412px;
+      background: var(--bg-canvas);
+      border-radius: 28px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+      position: relative;
+      padding-bottom: 84px;
+    }
+
+    /* 顶栏：≤ 2 个操作 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 12px;
+    }
+
+    .top-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .top-title h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .top-date {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-inner);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .content {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-stack);
+    }
+
+    /* 通用卡片 */
+    .card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-outer);
+      padding: var(--space-card-pad);
+      box-shadow: var(--shadow-card);
+      border: 1px solid transparent;
+    }
+
+    [data-theme="watch"] .card {
+      border-color: var(--border-subtle);
+    }
+
+    /* 设计签名卡：负荷-恢复平衡标尺卡 */
+    .hero-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .status-dot-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--status-yellow);
+      margin-bottom: 6px;
+    }
+
+    .status-dot-row.green { color: var(--status-green); }
+    .status-dot-row.red { color: var(--status-red); }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .hero-metric {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .hero-num {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    [data-theme="watch"] .hero-num {
+      font-family: var(--font-mono);
+      font-size: 36px;
+    }
+
+    .hero-unit {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .energy-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      border-radius: var(--radius-inner);
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .energy-btn span:first-child {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* 精密三段 ACWR 标尺 */
+    .gauge-wrap {
+      margin-bottom: 16px;
+    }
+
+    .gauge-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      position: relative;
+      display: grid;
+      grid-template-columns: 35fr 40fr 25fr;
+      gap: 3px;
+      padding: 2px;
+    }
+
+    .gauge-seg {
+      border-radius: 999px;
+      height: 100%;
+    }
+
+    .gauge-seg.low { background: rgba(154, 84, 13, 0.22); }
+    .gauge-seg.sweet { background: rgba(20, 90, 79, 0.34); }
+    .gauge-seg.high { background: rgba(166, 50, 43, 0.30); }
+
+    .gauge-pin {
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-solid);
+      border: 3px solid var(--bg-surface);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      transform: translate(-50%, -50%);
+      transition: left var(--dur-base) var(--ease-out);
+    }
+
+    .gauge-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 7px;
+    }
+
+    /* 四项硬指标（无卡片套卡片，仅 1px 淡结构线） */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    [data-theme="watch"] .kpi-grid {
+      gap: 10px 12px;
+      padding-top: 12px;
+    }
+
+    .kpi-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .kpi-k {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .kpi-v {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-sub.warn { color: var(--status-yellow); }
+    .kpi-sub.bad { color: var(--status-red); }
+    .kpi-sub.good { color: var(--status-green); }
+
+    /* 1 秒举铁 RPE 待办卡（整卡即选项） */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ghost-link {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .rpe-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .rpe-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .rpe-opt {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      border-radius: var(--radius-inner);
+      padding: 10px 6px;
+      min-height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .rpe-opt strong {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .rpe-opt span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .rpe-opt.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .rpe-opt.selected strong,
+    .rpe-opt.selected span {
+      color: var(--accent);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .rpe-opt:hover, .tag-opt:hover, .icon-btn:hover, .btn-subtle:hover {
+        border-color: var(--border-strong);
+      }
+    }
+
+    /* 异常日 1 秒反问卡片（独立白卡热区，无 Radio 圆圈） */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag-opt {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      border-radius: var(--radius-inner);
+      padding: 8px 12px;
+      min-height: 40px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tag-opt.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* 下周微调锦囊卡（最多 3 层信息） */
+    .tip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tip-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-outer);
+      padding: var(--space-card-pad);
+      box-shadow: var(--shadow-card);
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    [data-theme="watch"] .tip-card {
+      border-color: var(--border-subtle);
+    }
+
+    .tip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tip-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tip-sample {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .tip-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .tip-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-height: 44px;
+      border: none;
+      border-radius: var(--radius-inner);
+      background: var(--accent-solid);
+      color: var(--accent-on);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary.adopted {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-subtle {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-inner);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 底部 4 Tab 导航（热区 >= 44px） */
+    .bottom-nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px 10px;
+    }
+
+    .nav-item {
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+    }
+
+    /* 轻 Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #14221e;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+      z-index: 30;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部 A/B 风格一键切换条（仅原型拍板用） -->
+  <div class="proto-switcher" role="region" aria-label="原型风格切换">
+    <span class="proto-label">方向拍板</span>
+    <div class="seg-group">
+      <button class="seg-btn active pressable" id="btnPaper" onclick="setTheme('paper')">A · 温润运动志</button>
+      <button class="seg-btn pressable" id="btnWatch" onclick="setTheme('watch')">B · 精密腕表风</button>
+    </div>
+  </div>
+
+  <!-- 手机竖屏主框架 -->
+  <div class="phone-frame">
+    <header class="top-bar">
+      <div class="top-title">
+        <h1>本周复盘</h1>
+        <span class="top-date tabular">12月14日 – 12月20日</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn pressable" aria-label="上传数据或截图" onclick="showToast('已打开小米导出包 / 截图补录入口')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- 核心设计签名：负荷-恢复平衡标尺卡 -->
+      <section class="card" aria-label="本周恢复状态">
+        <div class="hero-head">
+          <div>
+            <div class="status-dot-row" id="statusRow">
+              <span class="dot"></span>
+              <span id="statusText">黄灯预警 · 负荷接近上限</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-num tabular" id="acwrVal">1.44</span>
+              <span class="hero-unit">周负荷比</span>
+            </div>
+          </div>
+          <button class="energy-btn pressable" id="energyBtn" onclick="cycleEnergy()">
+            <span>本周精力</span>
+            <span class="tabular" id="energyVal">3 / 5 分</span>
+          </button>
+        </div>
+
+        <div class="gauge-wrap">
+          <div class="gauge-track">
+            <div class="gauge-seg low"></div>
+            <div class="gauge-seg sweet"></div>
+            <div class="gauge-seg high"></div>
+            <div class="gauge-pin" id="acwrPin" style="left: 78%;"></div>
+          </div>
+          <div class="gauge-labels tabular">
+            <span>欠练 &lt;0.8</span>
+            <span>黄金区 0.8–1.3</span>
+            <span>过载 &gt;1.5</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <span class="kpi-k">7 天睡眠债</span>
+            <div class="kpi-v tabular">2.6h <span class="kpi-sub warn">有效 7/7 夜</span></div>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-k">静息心率漂移</span>
+            <div class="kpi-v tabular">+3.2 <span class="kpi-sub warn">较 30 天基线</span></div>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-k">恢复异常天数</span>
+            <div class="kpi-v tabular">2 天 <span class="kpi-sub">周三 / 周五</span></div>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-k">有氧 / 举铁负荷</span>
+            <div class="kpi-v tabular" id="auSplit">640 / 710</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 待补 1 秒举铁 RPE 卡 -->
+      <section class="card" id="rpeCard">
+        <div class="section-head">
+          <h2>补录举铁体感</h2>
+          <button class="ghost-link pressable" onclick="skipRpe()">跳过</button>
+        </div>
+        <p class="rpe-meta tabular">周五 20:10 力量训练 55 分钟 · 选一档实时重算负荷</p>
+        <div class="rpe-grid">
+          <button class="rpe-opt pressable" onclick="pickRpe(this, 3, '轻松', 1.26, 62, '640 / 515')">
+            <strong>轻松</strong><span>3 分</span>
+          </button>
+          <button class="rpe-opt pressable" onclick="pickRpe(this, 5, '适中', 1.35, 70, '640 / 625')">
+            <strong>适中</strong><span>5 分</span>
+          </button>
+          <button class="rpe-opt selected pressable" onclick="pickRpe(this, 7, '很吃力', 1.44, 78, '640 / 710')">
+            <strong>很吃力</strong><span>7 分</span>
+          </button>
+          <button class="rpe-opt pressable" onclick="pickRpe(this, 9, '力竭', 1.54, 88, '640 / 820')">
+            <strong>力竭</strong><span>9 分</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 异常日 1 秒反问卡片 -->
+      <section class="card">
+        <div class="section-head">
+          <h2>周三、周五有外部干扰吗？</h2>
+        </div>
+        <div class="tag-row">
+          <button class="tag-opt pressable" onclick="toggleTag(this)">加班熬夜</button>
+          <button class="tag-opt selected pressable" onclick="toggleTag(this)">下午喝咖啡</button>
+          <button class="tag-opt pressable" onclick="toggleTag(this)">晚间饮酒</button>
+          <button class="tag-opt pressable" onclick="toggleTag(this)">肌肉极度酸痛</button>
+          <button class="tag-opt pressable" onclick="toggleTag(this)">都没有</button>
+        </div>
+      </section>
+
+      <!-- 下周 1–2 条微调锦囊 -->
+      <section class="tip-list" aria-label="下周微调锦囊">
+        <article class="tip-card">
+          <div class="tip-top">
+            <h3 class="tip-title">举铁提前到 19:30 前结束</h3>
+            <span class="tip-sample tabular">已观察 5 次</span>
+          </div>
+          <p class="tip-desc">近 6 周你在 20:00 后结束举铁的 5 个夜晚，深睡平均少 24 分钟、次晨静息心率高 3.8 次。下周提前练完，观察深睡回升。</p>
+          <div class="tip-actions">
+            <button class="btn-primary pressable" id="adopt1" onclick="toggleAdopt('adopt1')">下周采纳</button>
+            <button class="btn-subtle pressable" onclick="location.href='proto-coach-chat.html'">追问教练</button>
+          </div>
+        </article>
+
+        <article class="tip-card">
+          <div class="tip-top">
+            <h3 class="tip-title">周中徒步改为 40 分钟轻松快走</h3>
+            <span class="tip-sample tabular">初步线索 3 天</span>
+          </div>
+          <p class="tip-desc">本周总负荷较 28 天均值高出 44%，先收一档有氧把下周负荷比拉回 1.0–1.2 黄金区，给下肢留出恢复窗口。</p>
+          <div class="tip-actions">
+            <button class="btn-subtle pressable" id="adopt2" style="flex:1;" onclick="toggleAdopt('adopt2')">下周采纳</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- 底部 4 Tab 导航 -->
+    <nav class="bottom-nav" aria-label="主导航">
+      <a class="nav-item active pressable" href="proto-review-home.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
+        </svg>
+        <span>复盘</span>
+      </a>
+      <button class="nav-item pressable" onclick="showToast('趋势与个人规律本（见页面简表 P02）')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <span>趋势</span>
+      </button>
+      <a class="nav-item pressable" href="proto-coach-chat.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>教练</span>
+      </a>
+      <button class="nav-item pressable" onclick="showToast('数据导入、大模型 Key 与个人设置（见页面简表 P04）')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>
+        </svg>
+        <span>我的</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    let energy = 3;
+    function setTheme(mode) {
+      document.documentElement.classList.add('theme-switching');
+      if (mode === 'watch') {
+        document.documentElement.setAttribute('data-theme', 'watch');
+        document.getElementById('btnWatch').classList.add('active');
+        document.getElementById('btnPaper').classList.remove('active');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        document.getElementById('btnPaper').classList.add('active');
+        document.getElementById('btnWatch').classList.remove('active');
+      }
+      requestAnimationFrame(() => document.documentElement.classList.remove('theme-switching'));
+    }
+
+    function pickRpe(el, score, label, acwr, pinPct, split) {
+      document.querySelectorAll('.rpe-opt').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('acwrVal').textContent = acwr.toFixed(2);
+      document.getElementById('acwrPin').style.left = pinPct + '%';
+      document.getElementById('auSplit').textContent = split;
+      const row = document.getElementById('statusRow');
+      const txt = document.getElementById('statusText');
+      row.classList.remove('green', 'red');
+      if (acwr > 1.5) {
+        row.classList.add('red');
+        txt.textContent = '红灯过载 · 建议下周优先减量';
+      } else if (acwr <= 1.3) {
+        row.classList.add('green');
+        txt.textContent = '绿灯良好 · 处于黄金进步区';
+      } else {
+        txt.textContent = '黄灯预警 · 负荷接近上限';
+      }
+      showToast('已记为「' + label + '」，周负荷比已实时重算');
+    }
+
+    function skipRpe() {
+      document.getElementById('rpeCard').style.display = 'none';
+      showToast('已跳过本次体感补录，将按默认估算值计算');
+    }
+
+    function cycleEnergy() {
+      energy = energy >= 5 ? 1 : energy + 1;
+      document.getElementById('energyVal').textContent = energy + ' / 5 分';
+      showToast('本周精力已更新为 ' + energy + ' 分');
+    }
+
+    function toggleTag(el) {
+      el.classList.toggle('selected');
+      showToast('已更新异常日干扰标签');
+    }
+
+    function toggleAdopt(id) {
+      const btn = document.getElementById(id);
+      const adopted = btn.classList.toggle('adopted');
+      btn.textContent = adopted ? '已采纳 · 下周自动核验' : '下周采纳';
+      showToast(adopted ? '已加入个人规律本，下周复盘自动核验执行' : '已取消采纳');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
