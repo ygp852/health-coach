@@ -53,9 +53,23 @@ export const ReviewHome: React.FC<Props> = ({ data, onReload, onSelectWeek, onOp
     return (
       <div>
         <header className="top-bar">
-          <div className="top-title">
-            <h1>本周复盘</h1>
-            <span className="top-date">等待导入小米手环数据</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <img
+              src="./avatar.png"
+              alt="老杨爱健康"
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: '50%',
+                objectFit: 'cover',
+                border: '1px solid var(--media-inset-border)',
+                flexShrink: 0,
+              }}
+            />
+            <div className="top-title">
+              <h1>老杨爱健康</h1>
+              <span className="top-date">等待导入小米手环数据</span>
+            </div>
           </div>
           <button className="icon-btn pressable" aria-label="导入小米数据" onClick={onOpenImport}>
             <Upload size={20} strokeWidth={1.8} />
@@ -159,36 +173,50 @@ export const ReviewHome: React.FC<Props> = ({ data, onReload, onSelectWeek, onOp
   return (
     <div>
       <header className="top-bar">
-        <div className="top-title">
-          <h1>本周复盘</h1>
-          <span className="top-date tabular" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            {olderWeek && (
-              <button
-                type="button"
-                className="ghost-link pressable"
-                aria-label="查看上一周"
-                style={{ padding: 2, display: 'inline-flex' }}
-                onClick={() => onSelectWeek(olderWeek.weekStart)}
-              >
-                <ChevronLeft size={16} />
-              </button>
-            )}
-            <span>
-              {snap.weekStart} – {snap.weekEnd}
-              {snap.isPartialWeek ? ' · 本周进行中' : ''}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <img
+            src="./avatar.png"
+            alt="老杨爱健康"
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: '50%',
+              objectFit: 'cover',
+              border: '1px solid var(--media-inset-border)',
+              flexShrink: 0,
+            }}
+          />
+          <div className="top-title">
+            <h1>老杨爱健康</h1>
+            <span className="top-date tabular" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              {olderWeek && (
+                <button
+                  type="button"
+                  className="ghost-link pressable"
+                  aria-label="查看上一周"
+                  style={{ padding: 2, display: 'inline-flex' }}
+                  onClick={() => onSelectWeek(olderWeek.weekStart)}
+                >
+                  <ChevronLeft size={16} />
+                </button>
+              )}
+              <span>
+                {snap.weekStart} – {snap.weekEnd}
+                {snap.isPartialWeek ? ' · 本周进行中' : ''}
+              </span>
+              {newerWeek && (
+                <button
+                  type="button"
+                  className="ghost-link pressable"
+                  aria-label="查看下一周"
+                  style={{ padding: 2, display: 'inline-flex' }}
+                  onClick={() => onSelectWeek(newerWeek.weekStart)}
+                >
+                  <ChevronRight size={16} />
+                </button>
+              )}
             </span>
-            {newerWeek && (
-              <button
-                type="button"
-                className="ghost-link pressable"
-                aria-label="查看下一周"
-                style={{ padding: 2, display: 'inline-flex' }}
-                onClick={() => onSelectWeek(newerWeek.weekStart)}
-              >
-                <ChevronRight size={16} />
-              </button>
-            )}
-          </span>
+          </div>
         </div>
         <button className="icon-btn pressable" aria-label="上传小米数据或截图" onClick={onOpenImport}>
           <Upload size={20} strokeWidth={1.8} />

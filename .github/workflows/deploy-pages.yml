@@ -1,4 +1,4 @@
-name: Deploy 个人健康恢复教练 to GitHub Pages
+name: Deploy 老杨爱健康 to GitHub Pages
 
 on:
   push:

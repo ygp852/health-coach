@@ -182,9 +182,23 @@ export const SettingsView: React.FC<SettingsProps> = ({
   return (
     <div>
       <header className="top-bar">
-        <div className="top-title">
-          <h1>我的</h1>
-          <span className="top-date">数据主权、模型凭据与个人基准</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <img
+            src="./avatar.png"
+            alt="老杨爱健康头像"
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: '50%',
+              objectFit: 'cover',
+              border: '1px solid var(--media-inset-border)',
+              flexShrink: 0,
+            }}
+          />
+          <div className="top-title">
+            <h1>老杨爱健康</h1>
+            <span className="top-date">数据主权、模型凭据与个人基准</span>
+          </div>
         </div>
       </header>
 

@@ -70,7 +70,7 @@ export const App: React.FC = () => {
   if (!authReady) {
     return (
       <div className="app-shell" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <span className="muted-text">正在启动个人健康恢复教练...</span>
+        <span className="muted-text">正在启动老杨爱健康...</span>
       </div>
     );
   }

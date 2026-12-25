@@ -94,24 +94,24 @@ export const AuthOnboarding: React.FC<Props> = ({
     return (
       <div className="app-shell" style={{ display: 'flex', alignItems: 'center', padding: '24px 16px' }}>
         <form className="card" style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 16 }} onSubmit={handleLogin}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <img
+              src="./avatar.png"
+              alt="老杨爱健康头像"
               style={{
-                width: 40,
-                height: 40,
-                borderRadius: 'var(--radius-inner)',
-                background: 'var(--accent-soft)',
-                color: 'var(--accent)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                width: 48,
+                height: 48,
+                borderRadius: '50%',
+                objectFit: 'cover',
+                border: '1px solid var(--media-inset-border)',
+                flexShrink: 0,
               }}
-            >
-              <Lock size={20} strokeWidth={1.8} />
-            </div>
+            />
             <div>
-              <h1 style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.02em' }}>个人健康恢复教练</h1>
-              <p className="muted-text">私有数据受单人口令保护</p>
+              <h1 style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.02em', display: 'flex', alignItems: 'center', gap: 6 }}>
+                老杨爱健康 <Lock size={15} strokeWidth={1.8} color="var(--accent)" />
+              </h1>
+              <p className="muted-text">私有健康数据受本地口令保护</p>
             </div>
           </div>
 
@@ -146,11 +146,25 @@ export const AuthOnboarding: React.FC<Props> = ({
   return (
     <div className="app-shell" style={{ padding: '24px 16px 40px' }}>
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <div>
-          <h1 style={{ fontSize: 21, fontWeight: 700, letterSpacing: '-0.02em' }}>30 秒设置个人基准</h1>
-          <p className="muted-text" style={{ marginTop: 4 }}>
-            用于估算你的有氧心率区间与 7 天睡眠债基准，之后随时可改。
-          </p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <img
+            src="./avatar.png"
+            alt="老杨爱健康头像"
+            style={{
+              width: 52,
+              height: 52,
+              borderRadius: '50%',
+              objectFit: 'cover',
+              border: '1px solid var(--media-inset-border)',
+              flexShrink: 0,
+            }}
+          />
+          <div>
+            <h1 style={{ fontSize: 21, fontWeight: 700, letterSpacing: '-0.02em' }}>老杨爱健康 · 30 秒建基准</h1>
+            <p className="muted-text" style={{ marginTop: 3 }}>
+              用于估算你的有氧心率区间与 7 天睡眠债基准，之后随时可改。
+            </p>
+          </div>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
