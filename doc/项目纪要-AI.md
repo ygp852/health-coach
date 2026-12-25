@@ -9,7 +9,7 @@
   - 第 3 步《设计方案.md》、设计宪法（`output/DESIGN.md`）、单源 Token（`output/tokens.css`）及双风格抛弃式原型（已确认）。
   - 第 4 步《TDD验收契约.md》（19 条验收行与一键真跑剧本）。
   - 第 5 步**全栈成品开发 + 纯浏览器本地 PWA 升级（GitHub Pages 发布）**：`npm run typecheck` + `npm test`（4 文件 13 组用例全绿，覆盖纯浏览器 IndexedDB 闭环与服务端集成）；支持用户直接打开 `https://ygp852.github.io/health-coach/` 免服务器使用（数据全留手机本地、浏览器本地解压小米加密 ZIP 与直连国内大模型），同时完整保留 Docker 后端部署能力。
-- ▶️ 进行中：已双通道正式上线——腾讯云高速直连 **`http://124.220.175.49/health/`**（`/var/www/laoyang-health` + Caddy 独立 `/health/*` 路由，原有 `/`、`/ledger/`、`/english/`、`/travel/` 全部 200 零影响）及 GitHub Pages **`https://ygp852.github.io/health-coach/`**，等待用户在 OPPO 手机实际导入小米数据包试用与反馈。
+- ▶️ 进行中：已三通道正式上线——**安卓原生安装包（APK）** `http://124.220.175.49/health/downloads/LaoYangAiJianKang.apk`（`apk-v1.0.0-b1`，7.0 MB，实测 HTTP 200 + `application/vnd.android.package-archive`，GitHub Release 备用直链 `https://github.com/ygp852/health-coach/releases/tag/apk-v1.0.0-b1`）、腾讯云高速网页 **`http://124.220.175.49/health/`** 及 GitHub Pages **`https://ygp852.github.io/health-coach/`**，等待用户在 OPPO 手机安装并导入小米数据包实测。
 - ⏸️ 待办：用户真实小米导出包上传实测；按需一键 `docker compose up -d` 部署至个人轻量云供 OPPO 手机外网直连。
 - ❓ 待确认：无。
 
@@ -22,6 +22,7 @@
 - 品牌与图标定型｜背景：用户确定 App 名称并上传真实照片生成 3 版卡通头像｜结论：正式更名为「老杨爱健康」，选用方案 3（活力 Q 版举铁风）生成全套 180/192/512 PNG 桌面 PWA 图标与应用内头像并同步发布上线｜来源：用户拍板
 - 纯网页本地版发布｜背景：用户需像 `poker-ledger` 一样直接点开永久 HTTPS 网址免服务器使用｜结论：前端接入 Dexie IndexedDB + 浏览器本地 `@zip.js` 解压 + `OpenAI(dangerouslyAllowBrowser)` 直连，开箱免密进 30 秒基准设置（可在「我的」按需开启本地隐私锁），配置 `.github/workflows/deploy-pages.yml` 自动发布至 `https://ygp852.github.io/health-coach/`｜来源：用户拍板
 - 独立代码复核根治记录｜背景：上线前零记忆只读子 Agent 复核｜结论：一次性根治 4 个 P0（切厂商 Key 防错发旧域名、RHR 不回退双算、上午运动时间不丢失、补录优先级降为 10 便于官方包纠偏）与 7 个 P1（异步导入锁防 TOCTOU 与重启死锁、logout 需鉴权、精确未舍入判定与精简模式 `||`、高负荷周 21 天过滤、`manual_confirm` 前端补全、默认上周完整复盘窗、`custom` 缺 baseUrl 降级）｜来源：AI（独立复核）
+- 安卓安装包打包与腾讯云直链发布｜背景：用户要求为「老杨爱健康」提供安卓 APK 安装包｜结论：采用 Capacitor 6（`com.laoyang.healthcoach`）直连 `http://124.220.175.49/health/` 支持后续自动热更新，内嵌方案 3 举铁 Q 版桌面图标与安全区前景图；通过 `.github/workflows/build-android-apk.yml` 云端编译发布 `apk-v1.0.0-b1`（7,373,758 字节）并同步至腾讯云 `/var/www/laoyang-health/downloads/LaoYangAiJianKang.apk`；验证时顺手修补了被并行部署覆盖的 `/health/*` Caddy 路由并确认全部 6 个入口均 HTTP 200｜来源：用户拍板
 
 ## 待解决问题
 - 本机无头 Chromium 缺少宿主共享库 `libasound.so.2`，`DESIGN-01/02` 在台账中如实标注 `blocked`（待用户真实浏览器打开 `http://127.0.0.1:3100` 肉眼确认）。
