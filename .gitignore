@@ -8,3 +8,5 @@ data/
 *.db-wal
 .DS_Store
 /tmp/
+android/
+release-apks/

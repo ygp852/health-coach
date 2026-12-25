@@ -1,0 +1,21 @@
+{
+  "appId": "com.laoyang.healthcoach",
+  "appName": "老杨爱健康",
+  "webDir": "dist/web",
+  "backgroundColor": "#f4f2ec",
+  "android": {
+    "backgroundColor": "#f4f2ec",
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "url": "http://124.220.175.49/health/",
+    "cleartext": true,
+    "androidScheme": "http",
+    "allowNavigation": [
+      "124.220.175.49",
+      "ygp852.github.io"
+    ]
+  }
+}
