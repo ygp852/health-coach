@@ -8,8 +8,8 @@
   - 第 2 步《PRD详细版.md》（已通过双路零记忆金鱼盲审并确认）。
   - 第 3 步《设计方案.md》、设计宪法（`output/DESIGN.md`）、单源 Token（`output/tokens.css`）及双风格抛弃式原型（已确认）。
   - 第 4 步《TDD验收契约.md》（19 条验收行与一键真跑剧本）。
-  - 第 5 步**全栈成品开发、全量自动化验收与独立代码复核**：`npm run build` + `vitest run`（3 文件 11 组用例全绿）+ 隔离端到端 HTTP 实测通过；零记忆只读独立复核检出的 4 个 P0 + 7 个 P1 实锤 Bug 全部根治并固化回归测试；实证台账落盘 `output/tests/TDD验收结果.md`；预览服务保持运行于 `http://127.0.0.1:3100`；全部代码与文档同步推送至 `https://github.com/ygp852/health-coach`。
-- ▶️ 进行中：等待用户在真实浏览器打开 `http://127.0.0.1:3100` 完成肉眼试用与视觉核验（`DESIGN-01/02`），并等待用户导出首份真实小米历史包直接上传验证。
+  - 第 5 步**全栈成品开发 + 纯浏览器本地 PWA 升级（GitHub Pages 发布）**：`npm run typecheck` + `npm test`（4 文件 13 组用例全绿，覆盖纯浏览器 IndexedDB 闭环与服务端集成）；支持用户直接打开 `https://ygp852.github.io/health-coach/` 免服务器使用（数据全留手机本地、浏览器本地解压小米加密 ZIP 与直连国内大模型），同时完整保留 Docker 后端部署能力。
+- ▶️ 进行中：等待 GitHub Actions 自动部署至 `https://ygp852.github.io/health-coach/` 并实测 HTTP 200，交由用户 OPPO 手机真机打开试用。
 - ⏸️ 待办：用户真实小米导出包上传实测；按需一键 `docker compose up -d` 部署至个人轻量云供 OPPO 手机外网直连。
 - ❓ 待确认：无。
 
@@ -18,6 +18,7 @@
 - 主力运动与负荷模型｜背景：快走/徒步 + 举铁，手环心率低估举铁疲劳｜结论：双轨同量纲负荷分 AU（快走/徒步心率映射 + 举铁 1 秒 4 档 RPE），28 天慢性负荷按实际有效佩戴日归一化防缺失周虚报过载｜来源：用户+AI
 - 数据采集路线与部署｜背景：国行小米无官方 API/Health Connect；本机缺 Python pip 与实机小米会话｜结论：官方加密 ZIP/JSON/CSV 异步导入 + 手机截图/文字确认卡片双通道；开源云端同步按 PRD `R02-04` 先验门禁本期裁剪不留失效开关；单人口令全局 5 次防暴破锁 + Docker 轻量私有部署｜来源：用户+实测门禁
 - SQLite 原生版本实测修正｜背景：`better-sqlite3@13.2.0` 在 Node 22.12 上触发 SIGSEGV｜结论：实测锁定 `better-sqlite3@11.10.0`（Node 22 零报错零警告）并同步更新《设计方案.md》｜来源：AI（实测修正）
+- 纯网页本地版发布｜背景：用户需像 `poker-ledger` 一样直接点开永久 HTTPS 网址免服务器使用｜结论：前端接入 Dexie IndexedDB + 浏览器本地 `@zip.js` 解压 + `OpenAI(dangerouslyAllowBrowser)` 直连，开箱免密进 30 秒基准设置（可在「我的」按需开启本地隐私锁），配置 `.github/workflows/deploy-pages.yml` 自动发布至 `https://ygp852.github.io/health-coach/`｜来源：用户拍板
 - 独立代码复核根治记录｜背景：上线前零记忆只读子 Agent 复核｜结论：一次性根治 4 个 P0（切厂商 Key 防错发旧域名、RHR 不回退双算、上午运动时间不丢失、补录优先级降为 10 便于官方包纠偏）与 7 个 P1（异步导入锁防 TOCTOU 与重启死锁、logout 需鉴权、精确未舍入判定与精简模式 `||`、高负荷周 21 天过滤、`manual_confirm` 前端补全、默认上周完整复盘窗、`custom` 缺 baseUrl 降级）｜来源：AI（独立复核）
 
 ## 待解决问题

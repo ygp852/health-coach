@@ -157,6 +157,23 @@ export const SettingsView: React.FC<SettingsProps> = ({
     }
   };
 
+  const handleExportZip = async () => {
+    try {
+      const { blob, filename } = await api.exportZipBlob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      onToast('已导出全部本地健康数据（ZIP）');
+    } catch {
+      onToast('导出失败，请重试');
+    }
+  };
+
   const handleLogout = async () => {
     await api.logout();
     onLoggedOut();
@@ -215,16 +232,12 @@ export const SettingsView: React.FC<SettingsProps> = ({
         </section>
 
         <section className="card menu-list">
-          <a
-            className="menu-row pressable"
-            href="/api/data/export"
-            style={{ textDecoration: 'none' }}
-          >
+          <button className="menu-row pressable" onClick={handleExportZip}>
             <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <Download size={18} strokeWidth={1.7} /> 一键导出全部本地数据（ZIP）
             </span>
             <ChevronRight size={18} color="var(--text-muted)" />
-          </a>
+          </button>
 
           <button className="menu-row pressable" style={{ color: 'var(--status-red)' }} onClick={() => setPanel('clear')}>
             <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -400,15 +413,15 @@ export const SettingsView: React.FC<SettingsProps> = ({
               </button>
             </div>
             <div className="field">
-              <label htmlFor="cur-pass">当前口令</label>
-              <input id="cur-pass" type="password" className="input" value={curPass} onChange={(e) => setCurPass(e.target.value)} />
+              <label htmlFor="cur-pass">当前口令（首次开启隐私锁可留空）</label>
+              <input id="cur-pass" type="password" className="input" placeholder="未设口令可留空" value={curPass} onChange={(e) => setCurPass(e.target.value)} />
             </div>
             <div className="field">
-              <label htmlFor="new-pass">新口令（至少 4 位）</label>
-              <input id="new-pass" type="password" className="input" value={newPass} onChange={(e) => setNewPass(e.target.value)} />
+              <label htmlFor="new-pass">新口令（至少 4 位；留空则关闭隐私锁）</label>
+              <input id="new-pass" type="password" className="input" placeholder="输入 4 位以上口令" value={newPass} onChange={(e) => setNewPass(e.target.value)} />
             </div>
-            <button className="btn-primary pressable" disabled={busy || !curPass || newPass.length < 4} onClick={handleUpdatePasscode}>
-              确认修改并重新登录
+            <button className="btn-primary pressable" disabled={busy || (newPass.length > 0 && newPass.length < 4)} onClick={handleUpdatePasscode}>
+              保存隐私口令设置
             </button>
           </div>
         </div>
@@ -432,12 +445,12 @@ export const SettingsView: React.FC<SettingsProps> = ({
               <input id="clear-phrase" className="input" placeholder="确认清空" value={clearPhrase} onChange={(e) => setClearPhrase(e.target.value)} />
             </div>
             <div className="field">
-              <label htmlFor="clear-pass">再次输入个人访问口令</label>
-              <input id="clear-pass" type="password" className="input" value={clearPass} onChange={(e) => setClearPass(e.target.value)} />
+              <label htmlFor="clear-pass">个人访问口令（未开隐私锁可留空）</label>
+              <input id="clear-pass" type="password" className="input" placeholder="如已设口令请填写" value={clearPass} onChange={(e) => setClearPass(e.target.value)} />
             </div>
             <button
               className="btn-danger pressable"
-              disabled={busy || clearPhrase !== '确认清空' || !clearPass}
+              disabled={busy || clearPhrase !== '确认清空'}
               onClick={handleClearData}
             >
               确认永久清空业务数据

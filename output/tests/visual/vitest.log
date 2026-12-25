@@ -5,15 +5,16 @@
 
  RUN  v5.1.2 /home/t3svc/play/w6/health-coach
 
- ✓ tests/metrics.test.ts (5 tests) 25ms
- ✓ tests/ui.components.test.tsx (2 tests) 102ms
- ✓ tests/api.integration.test.ts (4 tests) 1277ms
+ ✓ tests/metrics.test.ts (5 tests) 26ms
+ ✓ tests/local.pwa.test.ts (2 tests) 144ms
+ ✓ tests/ui.components.test.tsx (2 tests) 113ms
+ ✓ tests/api.integration.test.ts (4 tests) 1292ms
    ✓ 端到端 HTTP 集成与安全防错验收 (SMOKE-02, FLOW-01~07, RISK-01/02/05/06/07) (4)
-     ✓ SMOKE-02 + FLOW-01 + RISK-01: 鉴权全接口 401、引导落库、全局 5 次错锁 15 分钟与重置逃生口 468ms
-     ✓ FLOW-04 + FLOW-05 + FLOW-06 + FLOW-07 + RISK-05 + RISK-06: 周复盘、规律本、脱敏加密、导出与清库隔离 379ms
+     ✓ SMOKE-02 + FLOW-01 + RISK-01: 鉴权全接口 401、引导落库、全局 5 次错锁 15 分钟与重置逃生口 488ms
+     ✓ FLOW-04 + FLOW-05 + FLOW-06 + FLOW-07 + RISK-05 + RISK-06: 周复盘、规律本、脱敏加密、导出与清库隔离 381ms
 
- Test Files  3 passed (3)
-      Tests  11 passed (11)
-   Start at  11:22:54
-   Duration  1.58s (tests 65%, import 18%, environment 12%, transform 5%)
+ Test Files  4 passed (4)
+      Tests  13 passed (13)
+   Start at  12:06:30
+   Duration  1.68s (tests 53%, import 25%, transform 12%, environment 9%)
 
