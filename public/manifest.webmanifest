@@ -1,0 +1,9 @@
+{
+  "name": "个人健康恢复教练",
+  "short_name": "恢复教练",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f2ec",
+  "theme_color": "#145a4f",
+  "lang": "zh-CN"
+}

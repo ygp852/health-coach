@@ -1,0 +1,13 @@
+services:
+  health-coach:
+    build: .
+    container_name: health-coach
+    restart: unless-stopped
+    ports:
+      - "3100:3100"
+    environment:
+      - PORT=3100
+      - DATA_DIR=/app/data
+      - APP_PASSCODE=${APP_PASSCODE:-health2026}
+    volumes:
+      - ./data:/app/data

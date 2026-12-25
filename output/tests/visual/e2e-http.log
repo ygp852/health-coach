@@ -1,0 +1,10 @@
+=== 1. UPDATED PREVIEW SERVER (3100) HEALTH ===
+[health-coach] ready on http://0.0.0.0:3100 (dataDir=/home/t3svc/play/w6/health-coach/data)
+{"status":"ok","db":"ready"}
+UNAUTH_DASHBOARD_HTTP=401
+=== 2. ISOLATED E2E SERVER (3199) POST-FIX VERIFICATION ===
+{"ok":true,"daysLoaded":42,"workoutsLoaded":30}
+-- Verify Default Review Window is Full Previous Week (Mon-Sun) --
+{"ok":true,"review":{"weekStart":"2026-12-14","weekEnd":"2026-12-20","energyScore":4,"statusLight":"yellow","acwr":1.06,"sleepDebtH":2.2,"rhrDriftBpm":0.3,"abnormalDaysCount":2,"metricsSnapshot":{"weekStart":"2026-12-14","weekEnd":"2026-12-20","isPartialWeek":false,"statusLight":"yellow","statusReasons":["本周出现静息心率漂移峰值 +2.5 bpm","7 天睡眠债 2.2 小时
+EXPORT_ZIP_BYTES=7222
+E2E_POST_FIX_PASSED=1
